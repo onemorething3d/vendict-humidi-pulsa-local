@@ -1,0 +1,191 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Vendict Humidi Pulsa",
+        "description": "가습기에 어떻게 연결할까요?",
+        "menu_options": {
+          "cloud": "RainMaker 클라우드 (펌웨어 2.0.4는 이것)",
+          "local": "로컬 네트워크 (esp_local_ctrl)"
+        }
+      },
+      "local": {
+        "title": "벤딕트 휴미디 펄사",
+        "description": "로컬 제어(ESP RainMaker esp_local_ctrl)예요. PoP는 노드 설정에서 얻어요(tools/extract_rainmaker.py).",
+        "data": {
+          "host": "주소",
+          "port": "포트",
+          "security_type": "보안 방식",
+          "pop": "PoP(소유 증명)",
+          "device_name": "RainMaker 기기 이름(선택)"
+        },
+        "data_description": {
+          "port": "mDNS가 다른 값을 알려주지 않으면 8080",
+          "device_name": "비우면 노드의 첫 기기를 써요"
+        }
+      },
+      "cloud": {
+        "title": "RainMaker 클라우드 로그인",
+        "description": "벤딕트 앱이 쓰는 사용자별 RainMaker 계정이에요 (tools/extract_rainmaker.py --cloud-login-out).",
+        "data": {
+          "cloud_username": "RainMaker 사용자 이름",
+          "cloud_password": "RainMaker 비밀번호",
+          "node_id": "노드 ID (선택)",
+          "device_name": "RainMaker 기기 이름 (선택)",
+          "cloud_base_url": "클라우드 API 주소"
+        },
+        "data_description": {
+          "node_id": "계정에 기기가 하나면 비워 두세요"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "{name} 발견",
+        "description": "{host}에서 ESP RainMaker 기기를 찾았어요.",
+        "data": {
+          "security_type": "보안 방식",
+          "pop": "PoP(소유 증명)",
+          "device_name": "RainMaker 기기 이름(선택)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "PoP 다시 입력",
+        "description": "기기가 핸드셰이크를 거부했어요.",
+        "data": {
+          "security_type": "보안 방식",
+          "pop": "PoP(소유 증명)"
+        }
+      },
+      "reconfigure": {
+        "title": "연결 정보 바꾸기",
+        "data": {
+          "host": "주소",
+          "port": "포트",
+          "security_type": "보안 방식",
+          "pop": "PoP(소유 증명)",
+          "device_name": "RainMaker 기기 이름(선택)"
+        }
+      },
+      "reauth_cloud": {
+        "title": "RainMaker 다시 로그인",
+        "description": "클라우드가 저장된 로그인을 거부했어요.",
+        "data": {
+          "cloud_username": "RainMaker 사용자 이름",
+          "cloud_password": "RainMaker 비밀번호"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "기기에 연결하지 못했어요 (주소·포트, VLAN, 보안 방식 확인)",
+      "invalid_auth": "거부됨 - PoP/보안 방식 또는 클라우드 로그인이 틀려요",
+      "no_device": "노드에 그 이름의 RainMaker 기기가 없어요",
+      "unknown": "예상하지 못한 오류예요. 로그를 보세요",
+      "no_node": "이 계정에서 맞는 노드를 못 찾았어요 (노드 ID를 넣어 주세요)"
+    },
+    "abort": {
+      "already_configured": "이미 등록된 기기예요",
+      "not_rainmaker": "ESP RainMaker 기기가 아니에요",
+      "reauth_successful": "다시 인증했어요",
+      "reconfigure_successful": "연결 정보를 바꿨어요",
+      "wrong_device": "그 주소는 다른 기기예요"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "옵션",
+        "data": {
+          "scan_interval": "폴링 주기(초)",
+          "cloud_enabled": "RainMaker 클라우드 사용 (폴백, 호스트가 없으면 유일한 경로)",
+          "cloud_token": "클라우드 액세스 토큰 (사용자 이름/비밀번호가 없을 때만)",
+          "cloud_base_url": "클라우드 API 주소",
+          "cloud_auth_prefix": "Authorization 접두어(비움 또는 \"Bearer \")",
+          "cloud_username": "RainMaker 사용자 이름",
+          "cloud_password": "RainMaker 비밀번호"
+        }
+      }
+    }
+  },
+  "selector": {
+    "security_type": {
+      "options": {
+        "auto": "자동(기기 보고값)",
+        "0": "0 - 없음",
+        "1": "1 - Curve25519 + AES-CTR",
+        "2": "2 - SRP6a + AES-GCM"
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "power": {
+        "name": "전원"
+      },
+      "uv_sterilize": {
+        "name": "UV 살균"
+      },
+      "battery_saver": {
+        "name": "배터리 절약"
+      }
+    },
+    "number": {
+      "mist_level_left": {
+        "name": "왼쪽 분무량"
+      },
+      "mist_level_right": {
+        "name": "오른쪽 분무량"
+      },
+      "mist_preset": {
+        "name": "분무 프리셋"
+      }
+    },
+    "select": {
+      "mist_channel": {
+        "name": "분무 채널"
+      },
+      "light_mode": {
+        "name": "조명 모드"
+      },
+      "mist_preset": {
+        "name": "분무 프리셋"
+      }
+    },
+    "light": {
+      "mood_light": {
+        "name": "무드등"
+      },
+      "solid_color": {
+        "name": "솔리드 색"
+      },
+      "pulse_color_1": {
+        "name": "펄스 색 1"
+      },
+      "pulse_color_2": {
+        "name": "펄스 색 2"
+      },
+      "pulse_color_3": {
+        "name": "펄스 색 3"
+      }
+    },
+    "sensor": {
+      "battery": {
+        "name": "배터리"
+      },
+      "connection": {
+        "name": "연결 방식",
+        "state": {
+          "local": "로컬",
+          "cloud": "클라우드"
+        }
+      }
+    },
+    "binary_sensor": {
+      "charging": {
+        "name": "충전 중"
+      },
+      "water_low": {
+        "name": "물 부족"
+      }
+    }
+  }
+}

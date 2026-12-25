@@ -1,0 +1,17 @@
+.venv/
+.tools/
+_ref/
+_apk/
+__pycache__/
+*.pyc
+.pytest_cache/
+# captures and extracted settings contain the PoP / tokens
+captures/
+*.flow
+*.har
+pulsa.json
+*.token
+!tests/protocol/fixtures/*.flow
+dist/
+
+.wrangler/

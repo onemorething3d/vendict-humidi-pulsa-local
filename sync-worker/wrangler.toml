@@ -1,0 +1,12 @@
+# Pulsa app sync: one JSON document (custom modes + own colours) shared by the owner's phone and tablet.
+# workers.dev only (no zone route, default). Guarded by SYNC_TOKEN (wrangler secret).
+name = "pulsa-sync"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pulsa-sync"
+database_id = "5755867c-7838-43f4-a401-aea5dfee0dc5"

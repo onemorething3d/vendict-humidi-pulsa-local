@@ -1,0 +1,191 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Vendict Humidi Pulsa",
+        "description": "How should Home Assistant reach the humidifier?",
+        "menu_options": {
+          "cloud": "RainMaker cloud (works with fw 2.0.4)",
+          "local": "Local network (esp_local_ctrl)"
+        }
+      },
+      "local": {
+        "title": "Vendict Humidi Pulsa",
+        "description": "Local control (ESP RainMaker esp_local_ctrl). The PoP comes from the node config (tools/extract_rainmaker.py).",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "security_type": "Security scheme",
+          "pop": "Proof of possession (PoP)",
+          "device_name": "RainMaker device name (optional)"
+        },
+        "data_description": {
+          "port": "8080 unless mDNS says otherwise",
+          "device_name": "Leave empty to use the first device of the node"
+        }
+      },
+      "cloud": {
+        "title": "RainMaker cloud login",
+        "description": "The per-user RainMaker account the Vendict app logs in with (tools/extract_rainmaker.py --cloud-login-out).",
+        "data": {
+          "cloud_username": "RainMaker user name",
+          "cloud_password": "RainMaker password",
+          "node_id": "Node ID (optional)",
+          "device_name": "RainMaker device name (optional)",
+          "cloud_base_url": "Cloud API base URL"
+        },
+        "data_description": {
+          "node_id": "Leave empty if the account has a single device"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Discovered {name}",
+        "description": "Found an ESP RainMaker device at {host}.",
+        "data": {
+          "security_type": "Security scheme",
+          "pop": "Proof of possession (PoP)",
+          "device_name": "RainMaker device name (optional)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-enter the PoP",
+        "description": "The device rejected the handshake.",
+        "data": {
+          "security_type": "Security scheme",
+          "pop": "Proof of possession (PoP)"
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "security_type": "Security scheme",
+          "pop": "Proof of possession (PoP)",
+          "device_name": "RainMaker device name (optional)"
+        }
+      },
+      "reauth_cloud": {
+        "title": "Log in to RainMaker again",
+        "description": "The cloud rejected the stored login.",
+        "data": {
+          "cloud_username": "RainMaker user name",
+          "cloud_password": "RainMaker password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the device (host/port, VLAN, or wrong security scheme)",
+      "invalid_auth": "Rejected - wrong PoP/security scheme or wrong cloud login",
+      "no_device": "No RainMaker device with this name in the node",
+      "unknown": "Unexpected error, see the log",
+      "no_node": "No matching node in this account (enter the node ID)"
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "not_rainmaker": "Not an ESP RainMaker device",
+      "reauth_successful": "Re-authentication was successful",
+      "reconfigure_successful": "Reconfiguration was successful",
+      "wrong_device": "That host is a different device"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "cloud_enabled": "Use the RainMaker cloud (fallback, or only path without a host)",
+          "cloud_token": "Cloud access token (only without user name/password)",
+          "cloud_base_url": "Cloud API base URL",
+          "cloud_auth_prefix": "Authorization prefix (empty or \"Bearer \")",
+          "cloud_username": "RainMaker user name",
+          "cloud_password": "RainMaker password"
+        }
+      }
+    }
+  },
+  "selector": {
+    "security_type": {
+      "options": {
+        "auto": "Auto (from device)",
+        "0": "0 - none",
+        "1": "1 - Curve25519 + AES-CTR",
+        "2": "2 - SRP6a + AES-GCM"
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "power": {
+        "name": "Power"
+      },
+      "uv_sterilize": {
+        "name": "UV sterilize"
+      },
+      "battery_saver": {
+        "name": "Battery saver"
+      }
+    },
+    "number": {
+      "mist_level_left": {
+        "name": "Mist level left"
+      },
+      "mist_level_right": {
+        "name": "Mist level right"
+      },
+      "mist_preset": {
+        "name": "Mist preset"
+      }
+    },
+    "select": {
+      "mist_channel": {
+        "name": "Mist channel"
+      },
+      "light_mode": {
+        "name": "Light mode"
+      },
+      "mist_preset": {
+        "name": "Mist preset"
+      }
+    },
+    "light": {
+      "mood_light": {
+        "name": "Mood light"
+      },
+      "solid_color": {
+        "name": "Solid color"
+      },
+      "pulse_color_1": {
+        "name": "Pulse color 1"
+      },
+      "pulse_color_2": {
+        "name": "Pulse color 2"
+      },
+      "pulse_color_3": {
+        "name": "Pulse color 3"
+      }
+    },
+    "sensor": {
+      "battery": {
+        "name": "Battery"
+      },
+      "connection": {
+        "name": "Connection",
+        "state": {
+          "local": "Local",
+          "cloud": "Cloud"
+        }
+      }
+    },
+    "binary_sensor": {
+      "charging": {
+        "name": "Charging"
+      },
+      "water_low": {
+        "name": "Water low"
+      }
+    }
+  }
+}
